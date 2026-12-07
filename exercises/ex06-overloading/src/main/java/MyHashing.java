@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 /**
  * Exercise (Chapter 2: Classes) — overloading, constructors, and static methods.
  *
@@ -20,6 +22,7 @@ public class MyHashing {
   /** Creates a MyHashing whose seed starts at 0. */
   public MyHashing() {
     // TODO: this constructor takes no arguments; leave the seed at its default.
+    seed = 0;
   }
 
   /**
@@ -28,7 +31,7 @@ public class MyHashing {
    * @param seed the initial seed value
    */
   public MyHashing(int seed) {
-    // TODO: store the parameter in this object's seed field.
+    this.seed = seed;
   }
 
   /**
@@ -38,8 +41,9 @@ public class MyHashing {
    * @return the seed value from before this call
    */
   public int hash(int value) {
-    // TODO
-    return 0;
+    int old_seed = seed;
+    seed = value;
+    return old_seed;
   }
 
   /**
@@ -51,8 +55,9 @@ public class MyHashing {
    * @return (previous seed + value) % MODULO
    */
   public int hash(char value) {
-    // TODO
-    return 0;
+    int sum = (seed + value) % MODULO;
+    seed = value;
+    return sum;
   }
 
   /**
@@ -64,7 +69,13 @@ public class MyHashing {
    * @return the sum of the characters' numeric codes
    */
   public static int hash(String value) {
-    // TODO: String.toCharArray() may help.
-    return 0;
+    int sum = 0;
+    int length = value.length();
+    char[] value_array = value.toCharArray();
+    for (int index = 0; index < length; index++) {
+      int c = value_array[index];
+      sum += c;
+    }
+    return sum;
   }
 }
